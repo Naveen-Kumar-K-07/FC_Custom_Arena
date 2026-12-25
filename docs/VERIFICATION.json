@@ -1,0 +1,192 @@
+{
+  "archive_audit": [
+    {
+      "phase": 1,
+      "archive": "FC_Custom_Arena_Phase1.zip",
+      "sha256": "939dacb0c6d71caab4ac47e027fbc1acf74266d3a6fc4c0adcd57fc0f73945cd",
+      "files": 9,
+      "added": 9,
+      "updated": 0,
+      "removed": 0,
+      "database_sha256": "8b76857c267a67d165d627ceff9fe2c03333789c908b8253ca25eb7c64a20116"
+    },
+    {
+      "phase": 2,
+      "archive": "FC_Custom_Arena_Phase2.zip",
+      "sha256": "e9c3b86c5e5989a6749f91d77e4459288aec3545de32d505e585badaf41971b6",
+      "files": 38,
+      "added": 29,
+      "updated": 3,
+      "removed": 0,
+      "database_sha256": "8b76857c267a67d165d627ceff9fe2c03333789c908b8253ca25eb7c64a20116"
+    },
+    {
+      "phase": 3,
+      "archive": "FC_Custom_Arena_Phase3.zip",
+      "sha256": "72109c18f392bcbea931d28f87457b435bc7e71f5547b32876a3140a0c0aa26e",
+      "files": 51,
+      "added": 13,
+      "updated": 4,
+      "removed": 0,
+      "database_sha256": "8b76857c267a67d165d627ceff9fe2c03333789c908b8253ca25eb7c64a20116"
+    },
+    {
+      "phase": 4,
+      "archive": "FC_Custom_Arena_Phase4.zip",
+      "sha256": "0e4ed44354657be746f4e5e08a3442fcb86f67a9d29f70609cd0c9d3a9d4c579",
+      "files": 66,
+      "added": 15,
+      "updated": 5,
+      "removed": 0,
+      "database_sha256": "8b76857c267a67d165d627ceff9fe2c03333789c908b8253ca25eb7c64a20116"
+    },
+    {
+      "phase": 5,
+      "archive": "FC_Custom_Arena_Phase5.zip",
+      "sha256": "ed3af31338e58e592f67ae56005808e35e5d09be5bd0513a7d2270af64edac4d",
+      "files": 82,
+      "added": 16,
+      "updated": 3,
+      "removed": 0,
+      "database_sha256": "8b76857c267a67d165d627ceff9fe2c03333789c908b8253ca25eb7c64a20116"
+    },
+    {
+      "phase": 6,
+      "archive": "FC_Custom_Arena_Phase6.zip",
+      "sha256": "d22bdbb763754fd55fa65de35b4cf0457348ec247f8fb030d90971ed4163512e",
+      "files": 99,
+      "added": 17,
+      "updated": 4,
+      "removed": 0,
+      "database_sha256": "8b76857c267a67d165d627ceff9fe2c03333789c908b8253ca25eb7c64a20116"
+    },
+    {
+      "phase": 7,
+      "archive": "FC_Custom_Arena_Phase7.zip",
+      "sha256": "8f6fe3854d435ead88c99e26a10af763879013e4d58f52b1655cb7bca5e3eb70",
+      "files": 110,
+      "added": 11,
+      "updated": 9,
+      "removed": 0,
+      "database_sha256": "8b76857c267a67d165d627ceff9fe2c03333789c908b8253ca25eb7c64a20116"
+    },
+    {
+      "phase": 8,
+      "archive": "FC_Custom_Arena_Phase8.zip",
+      "sha256": "9a9a1fa41c86907b5c27da158018ae43933a8692bce9de8e866c4fc0d4883cd8",
+      "files": 116,
+      "added": 6,
+      "updated": 15,
+      "removed": 0,
+      "database_sha256": "8b76857c267a67d165d627ceff9fe2c03333789c908b8253ca25eb7c64a20116"
+    },
+    {
+      "phase": 9,
+      "archive": "FC_Custom_Arena_Phase9.zip",
+      "sha256": "4224f0627492ca40fa16f9201d6f7eb34e80209bb5c8b50c45618628f963003b",
+      "files": 132,
+      "added": 16,
+      "updated": 8,
+      "removed": 0,
+      "database_sha256": "8b76857c267a67d165d627ceff9fe2c03333789c908b8253ca25eb7c64a20116"
+    },
+    {
+      "phase": 10,
+      "archive": "FC_Custom_Arena_Phase10.zip",
+      "sha256": "7e391380d6d394f1bd6db3b8c972fd1fc5ebd4caa241fd2a298f43427d5933b9",
+      "files": 149,
+      "added": 17,
+      "updated": 12,
+      "removed": 0,
+      "database_sha256": "8b76857c267a67d165d627ceff9fe2c03333789c908b8253ca25eb7c64a20116"
+    }
+  ],
+  "standalone_tests": [
+    {
+      "phase": 1,
+      "exit": 0,
+      "assertions": 0,
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "phase": 2,
+      "exit": 0,
+      "assertions": 47,
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "phase": 3,
+      "exit": 0,
+      "assertions": 96,
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "phase": 4,
+      "exit": 0,
+      "assertions": 96,
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "phase": 5,
+      "exit": 0,
+      "assertions": 81,
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "phase": 6,
+      "exit": 0,
+      "assertions": 53,
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "phase": 7,
+      "exit": 0,
+      "assertions": 66,
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "phase": 8,
+      "exit": 0,
+      "assertions": 58,
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "phase": 9,
+      "exit": 0,
+      "assertions": 73,
+      "errors": 0,
+      "status": "PASS"
+    },
+    {
+      "phase": 10,
+      "exit": 0,
+      "assertions": 31,
+      "errors": 0,
+      "status": "PASS"
+    }
+  ],
+  "combined_assertion_markers": {
+    "1": 1,
+    "2": 47,
+    "3": 96,
+    "4": 96,
+    "5": 81,
+    "6": 53,
+    "7": 66,
+    "8": 58,
+    "9": 73,
+    "10": 31
+  },
+  "packaged_asset_assertions": 7,
+  "godot": "4.8.stable.official.6b1d9928d",
+  "total_combined_source_markers": 602,
+  "physical_android_devices_tested": 0
+}

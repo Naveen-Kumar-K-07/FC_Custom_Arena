@@ -1,0 +1,697 @@
+FC Custom Arena v1.0.0 — Combined GitHub project verification
+Engine: Godot 4.8.stable.official.6b1d9928d (Linux headless).
+All ten original cumulative archives were extracted into separate directories.
+Their ZIP integrity checks passed. Every file path from each phase remains present in the next phase, through Phase 10. The player catalogue has the same SHA-256 in all ten archives.
+The final combined project uses Phase 10 as the authoritative source. No gameplay code, scenes, data or project configuration were changed. Repository documents, ignore rules, test runner and an optional GitHub Actions workflow were added.
+
+=== STANDALONE ARCHIVE TESTS AND COMBINED RETEST ===
+Phase | Source files | Added | Updated | Removed | Standalone phase tests | Combined phase tests
+------|--------------|-------|---------|---------|------------------------|--------------------
+    1 |            9 |     9 |       0 |       0 | DB unittest and startup PASS | DB unittest and startup PASS
+    2 |           38 |    29 |       3 |       0 | 47 PASS                  | 47 PASS
+    3 |           51 |    13 |       4 |       0 | 96 PASS                  | 96 PASS
+    4 |           66 |    15 |       5 |       0 | 96 PASS                  | 96 PASS
+    5 |           82 |    16 |       3 |       0 | 81 PASS                  | 81 PASS
+    6 |           99 |    17 |       4 |       0 | 53 PASS                  | 53 PASS
+    7 |          110 |    11 |       9 |       0 | 66 PASS                  | 66 PASS
+    8 |          116 |     6 |      15 |       0 | 58 PASS                  | 58 PASS
+    9 |          132 |    16 |       8 |       0 | 73 PASS                  | 73 PASS
+   10 |          149 |    17 |      12 |       0 | 31 PASS                  | 31 PASS
+
+Original archives: 10/10 phase suites passed. Phases 2–10 logged 601 PASS assertions; Phase 1 passed its Python database unittest and clean main-menu launch.
+Combined source: 10/10 phase suites passed. Phases 2–10 logged 601 PASS assertions plus one Phase 1 PASS marker covering database and startup (602 source PASS markers total).
+Final APK assets: 7/7 smoke assertions passed using compiled APK assets and Linux Godot.
+Combined source and packaged-asset tests: 609 PASS markers. The standalone archive assertions are a separate retest and are not added to that count.
+No SCRIPT ERROR, ERROR or FAIL lines in the actual test runs. Test exits were zero. The two-process ENet test ran on distinct local ports.
+
+=== APK INTEGRITY ===
+Existing Phase 10 release-mode APK was checked for ZIP CRC integrity, matching player data, arm64/ARMv7 libraries and packaged startup. It was not rebuilt or re-signed in this consolidation.
+APK SHA-256: cef80f33a1637b3601e40af0de650e4189c9a9d89b9dfebaff520a88477d0438
+The digest is identical to the previous signed APK. The earlier Android toolchain signature/manifest verification appears in docs/PHASE10_TEST_REPORT.txt.
+
+=== GITHUB PREPARATION ===
+A single source tree, readable repository README, detailed phase guide, GitHub push instructions, Android build instructions, .gitignore, .gitattributes and one-command regression runner.
+Staged Git file list checked for generated engine cache, build output, APKs, signing-key files and credential configurations. Obvious key/token patterns in source were checked. The project-wide open-source license remains unspecified.
+The included GitHub Actions workflow is syntax-checked and invokes the locally tested runner. It has not yet executed on GitHub. No remote repository was created and no files were pushed.
+Existing whitespace in a font license, engine notices and one GDScript line was preserved to keep the original Phase 10 runtime source and license text intact.
+
+=== LIMITATIONS ===
+Physical Android installation, rendered gameplay smoothness, goalkeeper balance in human matches, sustained FPS, thermals, and real two-phone Wi-Fi multiplayer still require device testing. The ENet checks use two independent Godot processes on localhost. APK asset smoke checks use Linux Godot.
+
+=== COMBINED PHASE TEST OUTPUT (assertions and summaries) ===
+========== Phase 1 =========
+Ran 1 test in 0.001s
+OK
+PASS: Phase 1 main menu launch and database test
+========== Phase 2 =========
+PASS: Original 40-player JSON loads in Godot
+PASS: First launch grants an eleven-player starter pool
+PASS: Starter positions fit 4-3-3
+PASS: Starter collection is persisted
+PASS: Descending OVR sort
+PASS: Ascending OVR sort
+PASS: Legendary category filter
+PASS: Icon category filter
+PASS: Hero category filter
+PASS: Modern category filter
+PASS: Position filter
+PASS: Combined category, position and case-insensitive search
+PASS: Trimmed ID search
+PASS: Club search
+PASS: Nation search
+PASS: League search
+PASS: Alphabetical sorting
+PASS: Position sorting
+PASS: Owned-only filter
+PASS: No-result search
+PASS: Home menu has player collection entry
+PASS: Opening collection instantiates forty actual cards
+PASS: Card grid lies within menu canvas
+PASS: Details column fits 1280-wide canvas
+PASS: Details panel fits 720-high canvas
+PASS: Ownership action visible within base viewport
+PASS: Details show attributes and ownership action
+PASS: UI controls combine filters
+PASS: Empty UI clears detail and displays help
+PASS: Reset clears filters and restores grid
+PASS: Sort picker changes order
+PASS: My Players button shows owned cards
+PASS: Acquisition test starts with unowned player
+PASS: Card tap selects corresponding detail
+PASS: Add-to-club button saves ownership
+PASS: Added player restored from disk
+PASS: Remove-from-club button saves change
+PASS: Removed player stays removed on reload
+PASS: Unknown ownership ID rejected
+PASS: Missing catalogue IDs retained without phantom cards
+PASS: Corrupt save disables ownership writes
+PASS: Corrupt save bytes are preserved
+PASS: Restored save loads successfully
+PASS: Back returns to Phase 1 menu
+PASS: Persist a new acquisition for cross-process restart test
+Phase 2 tests: PASS (0 failures)
+PASS: Fresh Godot process restores twelve owned players
+PASS: Fresh Godot process sees saved acquisition
+Restart tests: PASS
+========== Phase 3 =========
+PASS: Original data and eleven owned starter players load
+PASS: First launch creates persisted default 4-3-3
+PASS: Eleven starter and seven substitute slots without duplicate IDs
+PASS: Default squad uses eleven starters; no invented bench players
+PASS: Initial XI average OVR rounds to 125
+PASS: Initial roster counts are correct
+PASS: Natural, related and out-of-position rules
+PASS: Wide role alternatives and goalkeeper distinction
+PASS: Partial squad OVR averages assigned starters, rounds nearest
+PASS: Chemistry grants exact/related and shared fields, zero for mismatch
+PASS: Team chemistry sums points out of 55 and reports percentage
+PASS: Bench does not affect starting XI metrics
+PASS: Empty squad has zero metric values
+PASS: 4-3-3 has eleven tactical slots including keeper
+PASS: 4-3-3 activates successfully
+PASS: 4-3-3 auto-pick has eleven unique owned starters
+PASS: 4-3-3 uses only owned players
+PASS: 4-3-3 autofill is deterministic
+PASS: 4-2-3-1 has eleven tactical slots including keeper
+PASS: 4-2-3-1 activates successfully
+PASS: 4-2-3-1 auto-pick has eleven unique owned starters
+PASS: 4-2-3-1 uses only owned players
+PASS: 4-2-3-1 autofill is deterministic
+PASS: 4-4-2 has eleven tactical slots including keeper
+PASS: 4-4-2 activates successfully
+PASS: 4-4-2 auto-pick has eleven unique owned starters
+PASS: 4-4-2 uses only owned players
+PASS: 4-4-2 autofill is deterministic
+PASS: 3-5-2 has eleven tactical slots including keeper
+PASS: 3-5-2 activates successfully
+PASS: 3-5-2 auto-pick has eleven unique owned starters
+PASS: 3-5-2 uses only owned players
+PASS: 3-5-2 autofill is deterministic
+PASS: Expanded collection fills full XI plus seven unique substitutes
+PASS: Auto pick leaves keeper vacant rather than assigning an outfield player
+PASS: Auto pick handles a completely empty owned pool
+PASS: Invalid formation rejected
+PASS: Switching formation preserves original XI
+PASS: Invalid slot indices rejected
+PASS: Unowned player cannot be inserted
+PASS: Moving current starter to empty bench slot clears old slot
+PASS: Counters update after starter-to-bench move
+PASS: Move back restores original squad
+PASS: Two occupied starting slots swap without duplicates
+PASS: Swap retains unique IDs
+PASS: Swap back restores exact XI
+PASS: Removing starter does not release ownership
+PASS: Remove action empties slot
+PASS: Editing one formation leaves other formation untouched
+PASS: Manual vacancy persists when switching back
+PASS: Auto pick restores correct XI
+PASS: Newly acquired player can be assigned as substitute
+PASS: Bench assignment changes bench count only
+PASS: Same owned player allowed in different formations
+PASS: Releasing player succeeds in collection
+PASS: Released player removed from all saved formations
+PASS: Reacquire player
+PASS: Reacquiring does not restore removed assignments
+PASS: Assign player for missing-catalogue test
+PASS: Unavailable but owned record is hidden while its saved ID is retained
+PASS: Restoring catalogue record restores slot
+PASS: Valid save lineup schema accepted
+PASS: Duplicate and wrong-length save data rejected
+PASS: Corrupt squad file locks editing
+PASS: Corrupt bytes not overwritten
+PASS: Repaired file loads roster
+PASS: Home menu contains working squad builder entry
+PASS: Squad screen constructs all eleven pitch and seven bench buttons
+PASS: Four formation buttons and owned player picker constructed
+PASS: Pitch panel lies inside base viewport
+PASS: Owned player picker is within base viewport
+PASS: Bench and status fit base viewport
+PASS: 4-3-3 button changes active formation
+PASS: 4-3-3 all pitch buttons inside field with no overlap
+PASS: 4-2-3-1 button changes active formation
+PASS: 4-2-3-1 all pitch buttons inside field with no overlap
+PASS: 4-4-2 button changes active formation
+PASS: 4-4-2 all pitch buttons inside field with no overlap
+PASS: 3-5-2 button changes active formation
+PASS: 3-5-2 all pitch buttons inside field with no overlap
+PASS: Bench slot selection updates picker header
+PASS: Owned player search
+PASS: Owned player button fills chosen bench slot
+PASS: Remove button clears bench assignment
+PASS: Fit-only filter for goalkeeper
+PASS: Unused-only filter excludes all assigned IDs
+PASS: Auto pick requests confirmation
+PASS: Confirmed auto pick fills XI and available bench
+PASS: Header displays actual live metrics
+PASS: Home navigation returns to original menu
+PASS: Prepare independent formation and bench for process restart
+Phase 3: PASS (0 failures)
+PASS: Fresh process restores active formation
+PASS: Fresh process restores bench ID
+PASS: Fresh process restores another formation independently
+PASS: Fresh process restores all visited formations
+PASS: Ownership also persists across restart
+Phase 3 restart: PASS (0 failures)
+========== Phase 4 =========
+PASS: Default club schema is valid
+PASS: First launch persists original club profile
+PASS: Exactly three default independent kit designs
+PASS: Strict RGB hex validation
+PASS: Color picker RGB normalization
+PASS: Abbreviation validation
+PASS: Abbreviation case and whitespace normalization
+PASS: Club name validation
+PASS: Profile getter is a deep copy
+PASS: Kit getter is a deep copy
+PASS: Unknown kit slot rejected
+PASS: Shield has valid original crest geometry
+PASS: Shield valid badge option
+PASS: Round has valid original crest geometry
+PASS: Round valid badge option
+PASS: Diamond has valid original crest geometry
+PASS: Diamond valid badge option
+PASS: Hexagon has valid original crest geometry
+PASS: Hexagon valid badge option
+PASS: Peak valid crest symbol
+PASS: Bolt valid crest symbol
+PASS: Orbit valid crest symbol
+PASS: Crown valid crest symbol
+PASS: Monogram valid crest symbol
+PASS: Solid creates a valid procedural shirt texture
+PASS: Solid produces expected color coverage
+PASS: Center stripe creates a valid procedural shirt texture
+PASS: Center stripe produces expected color coverage
+PASS: Hoops creates a valid procedural shirt texture
+PASS: Hoops produces expected color coverage
+PASS: Sash creates a valid procedural shirt texture
+PASS: Sash produces expected color coverage
+PASS: Split creates a valid procedural shirt texture
+PASS: Split produces expected color coverage
+PASS: Chevron creates a valid procedural shirt texture
+PASS: Chevron produces expected color coverage
+PASS: Pinstripes creates a valid procedural shirt texture
+PASS: Pinstripes produces expected color coverage
+PASS: Seven patterns produce seven different textures
+PASS: Base shirt color similarity calculation
+PASS: Future match style returns identity, badge, typed colors and pattern
+PASS: Future match material API creates shirt texture and four solid materials
+PASS: Shorts material matches saved kit color
+PASS: Invalid badge does not overwrite saved profile
+PASS: Missing kit rejected
+PASS: Unknown jersey pattern rejected
+PASS: Invalid kit color rejected
+PASS: Home menu includes club customizer
+PASS: Editor creates five working tabs
+PASS: Badge and three kit previews constructed
+PASS: Editor panel fits logical viewport
+PASS: Footer fits logical viewport
+PASS: home preview fits logical viewport
+PASS: away preview fits logical viewport
+PASS: goalkeeper preview fits logical viewport
+PASS: Saved default opens as a clean draft
+PASS: Identity text edits update live preview and normalize abbreviation
+PASS: Draft not written before Save
+PASS: Invalid abbreviation prevents saving
+PASS: Correcting abbreviation re-enables save
+PASS: Badge tab has three color controls
+PASS: Crest shape and symbol controls update actual preview
+PASS: Hex badge color updates preview
+PASS: Color picker synchronizes hex field
+PASS: Home preview button opens five-color kit editor
+PASS: Home pattern and shirt preview update
+PASS: Home changes leave other kit designs untouched
+PASS: Invalid hex disables saves without changing preview
+PASS: Invalid hex persists across tabs until corrected
+PASS: Away kit edits update its preview independently
+PASS: Goalkeeper kit edits update its preview independently
+PASS: Similar kit base colors trigger nonblocking warning
+PASS: Invalid text restored when revisiting its tab
+PASS: Picker fixes invalid hex and enables save
+PASS: Save persists normalized identity and clears dirty state
+PASS: Saved customized badge
+PASS: Saved all three independent jersey patterns
+PASS: Saved independent color fields
+PASS: Saved profile reloads exactly
+PASS: Reset requests confirmation
+PASS: Reset only changes draft, not persisted profile
+PASS: Leaving dirty editor requests discard confirmation
+PASS: Home shows saved club and badge, not discarded default draft
+PASS: Reopening editor loads last saved design
+PASS: Clean Home navigation does not require discard
+PASS: Squad screen integrates saved club abbreviation
+PASS: Club edits leave existing collection and squad saves unchanged
+PASS: Corrupt club save locks edits
+PASS: Corrupt bytes are not overwritten
+PASS: Repaired club save restores fully customized profile
+Phase 4: PASS (0 failures)
+PASS: Fresh process restores club identity
+PASS: Fresh process restores badge design
+PASS: Fresh process restores home kit
+PASS: Fresh process restores away kit
+PASS: Fresh process restores goalkeeper kit
+PASS: Existing owned pool and starting eleven survive restart
+Phase 4 restart: PASS (0 failures)
+========== Phase 5 =========
+PASS: Pitch uses 105 × 68 metre coordinates
+PASS: Goal interior dimensions
+PASS: Penalty depth, spot and center circle dimensions
+PASS: Pitch boundary gate
+PASS: All boundary, box and curved marking segments lie within field and have nonzero length
+PASS: Center and both penalty spots positioned
+PASS: Whole ball gate recognizes in-goal position for end -1
+PASS: Whole ball gate rejects partially crossed line for end -1
+PASS: Whole ball gate rejects overlap beyond inner post for end -1
+PASS: Whole ball gate rejects overlap above crossbar for end -1
+PASS: Whole ball gate recognizes in-goal position for end 1
+PASS: Whole ball gate rejects partially crossed line for end 1
+PASS: Whole ball gate rejects overlap beyond inner post for end 1
+PASS: Whole ball gate rejects overlap above crossbar for end 1
+PASS: Invalid goal end rejected
+PASS: 4-3-3 yields mirrored unique 11-player kickoff locations in correct halves
+PASS: 4-2-3-1 yields mirrored unique 11-player kickoff locations in correct halves
+PASS: 4-4-2 yields mirrored unique 11-player kickoff locations in correct halves
+PASS: 3-5-2 yields mirrored unique 11-player kickoff locations in correct halves
+PASS: Invalid formation produces no spawn positions
+PASS: Home contains Stadium Preview entry
+PASS: Expanded home navigation remains inside logical viewport
+PASS: Reusable 3D arena instantiates through actual menu
+PASS: Saved club identity appears in stadium preview
+PASS: Fourteen 3D grass stripes span full pitch length
+PASS: Pitch markings use a single batched triangle mesh
+PASS: Marking vertex count matches generated segments
+PASS: Both goals and candidate areas positioned on goal lines
+PASS: NorthGoal has two post colliders and crossbar collider
+PASS: NorthGoal has procedural net lines
+PASS: NorthGoal has rear, side and roof net boundaries
+PASS: NorthGoal goal candidate zone monitors only football layer
+PASS: SouthGoal has two post colliders and crossbar collider
+PASS: SouthGoal has procedural net lines
+PASS: SouthGoal has rear, side and roof net boundaries
+PASS: SouthGoal goal candidate zone monitors only football layer
+PASS: Four modular stands and four multimesh seat batches
+PASS: Seat geometry batched into mobile-conscious instance budget (2208 seats)
+PASS: Four floodlight towers and four real SpotLight3D resources
+PASS: Directional sun and procedural-sky environment
+PASS: Reusable 22-player marker nodes exist
+PASS: Formation markers rebuild without duplication
+PASS: Football is frozen at kickoff center in preview
+PASS: Football mass, sphere collision and layer
+PASS: Original football mesh contains 20 hexagonal and 12 pentagonal panels
+PASS: Preview camera is active
+PASS: HUD fits logical viewport
+PASS: Broadcast camera selector updates active preset
+PASS: Broadcast uses perspective
+PASS: Aerial camera selector updates active preset
+PASS: Aerial preset uses orthographic projection
+PASS: Goal view camera selector updates active preset
+PASS: Goal view uses perspective
+PASS: Ball view camera selector updates active preset
+PASS: Ball view uses perspective
+PASS: Four distinct camera transforms
+PASS: Broadcast camera frustum contains all four pitch corners
+PASS: HUD truthfully identifies preview rather than a playable match
+PASS: Unsupported camera rejected
+PASS: Dusk activates four floodlights in Standard quality
+PASS: Dusk reduces sun and increases emissive floodlights
+PASS: Eco disables directional shadows and decorative seat batches
+PASS: Eco dusk limits actual light count to two
+PASS: Day restores brighter sun and disables floodlights
+PASS: Standard restores seat detail and sun shadows
+PASS: Unsupported lighting/quality rejected
+PASS: Physics ray hits ground at pitch height
+PASS: Physics ray hits south crossbar
+PASS: Physics ray hits south goal post
+PASS: Unfrozen ball falls and rests or bounces near pitch under real physics
+PASS: RigidBody football responds to a physics impulse
+PASS: Ball reset restores frozen center state
+PASS: Actual physics area detects football inside goal candidate volume -1
+PASS: Whole-ball gate confirms detected position -1
+PASS: Actual physics area detects football inside goal candidate volume 1
+PASS: Whole-ball gate confirms detected position 1
+PASS: Goal areas clear after center reset
+PASS: Preview and physics tests do not mutate previous-phase saves
+PASS: Home navigation removes 3D world and HUD
+PASS: Play Match navigation remains available
+PASS: Reusable standalone environment scene builds without preview UI
+Phase 5: PASS (0 failures)
+========== Phase 6 =========
+PASS: Pace affects player speed
+PASS: Sprint boosts speed when stamina available
+PASS: Dribbling is slower than free running
+PASS: Passing affects kick speed
+PASS: Shooting affects shot speed
+PASS: Defending and slide affect tackle range
+PASS: Directional pass assistance favors aligned teammate
+PASS: No available pass target safely returns fallback
+PASS: Empty squad receives temporary training guests without inventing ownership
+PASS: Main menu exposes Practice Match
+PASS: Practice Match instantiates real training scene
+PASS: 22 independent CharacterBody3D footballers
+PASS: Saved owned starting XI used without changing identity
+PASS: Saved home and goalkeeper kit material resources integrated
+PASS: Articulated original player models constructed
+PASS: Kickoff gives selected home striker possession
+PASS: Selected player marker and label visible in scene
+PASS: Camera-relative movement and active broadcast tracking camera
+PASS: Scoreboard and radar fit logical screen
+PASS: Four attack touch action regions
+PASS: Touch joystick and action regions inside screen
+PASS: Keyboard action moves grounded footballer toward attack
+PASS: Dribbling ball follows controlled player foot
+PASS: Limb animation updates during movement
+PASS: Independent joystick and sprint touch pointers captured
+PASS: Simultaneous movement+sprint consumes stamina
+PASS: Releasing sprint does not release joystick
+PASS: Releasing joystick clears movement
+PASS: Switch changes selected player and marker
+PASS: Pass launches real rigid body and releases possession
+PASS: Pass selects assisted target
+PASS: Physical passed football travels across pitch
+PASS: Through pass launches ball
+PASS: Chip has lofted vertical velocity
+PASS: Shot aims toward opponent goal with real velocity
+PASS: Shot remains free for physics simulation
+PASS: Nearby loose football is collected and user control switches
+PASS: Defensive controls appear when opponent owns ball
+PASS: Second defender press hold captured
+PASS: Close-range tackle transfers possession
+PASS: Slide tackle extends reach and starts slide pose
+PASS: Offline opponent AI moves without human input
+PASS: Whole ball at away goal awards home practice score and opposing kickoff
+PASS: Goal reset prevents duplicate score
+PASS: Home goal awards opponent practice score
+PASS: Sideline out-of-play triggers practice restart without false score
+PASS: Pause freezes game time and ball
+PASS: Resume advances elapsed practice time
+PASS: View switches camera zoom preset
+PASS: Reset control restores initial score and possession
+PASS: HUD displays current score and selected player
+PASS: Training session does not modify management saves
+PASS: Home returns and frees match scene plus HUD
+Phase 6: PASS (0 failures)
+========== Phase 7 =========
+PASS: Home attack reverses at halftime
+PASS: Goal ownership reverses at halftime
+PASS: Partially crossed touchline not out
+PASS: Throw-in goes to opposite last-touch team
+PASS: Whole ball between posts scores
+PASS: Above crossbar is not a goal
+PASS: Defender last touch beyond own goal line awards corner
+PASS: Attacker last touch beyond goal line awards goal kick
+PASS: Corner recognized on reversed ends
+PASS: Diagonal crossing uses first boundary
+PASS: Penalty area geometry distinguishes inside and outside
+PASS: Penalty marks correct for both halves
+PASS: Attacker ahead of ball and second-last opponent flagged
+PASS: Level with second-last defender is onside
+PASS: Behind ball is onside
+PASS: Own half is onside
+PASS: Offside works when attack reverses
+PASS: Direct restart offside exceptions
+PASS: Rear slide versus front challenge classification
+PASS: Restart controls expose only permitted actions
+PASS: Main menu exposes both full match and practice
+PASS: Full match starts at home kickoff
+PASS: Twenty-two footballers in timed match
+PASS: Clock and ball stopped for kickoff
+PASS: Opening readiness delay prevents premature kick
+PASS: Kickoff exposes original set-piece controls
+PASS: Legal kickoff launches physical football
+PASS: Scaled game clock advances during live play
+PASS: Pause stops match clock and ball
+PASS: Actual touchline exit produces home throw-in
+PASS: Throw-in uses actual crossing location
+PASS: Throw-in cannot shoot
+PASS: Throw-in launches from hand height inward
+PASS: Throw-in launch exempts direct receivers from offside
+PASS: Defender last touch creates home corner
+PASS: Corner placed beside flag
+PASS: Corner cross launches lofted ball
+PASS: Goal kick assigned to defending goalkeeper
+PASS: Rival automatically executes its restart
+PASS: Rear slide outside box creates free kick and foul statistic
+PASS: Fouled footballer takes free kick
+PASS: Free kick creates three-player defensive wall
+PASS: Free kick camera moves behind taker
+PASS: Rear slide in defending box creates penalty
+PASS: Penalty taker spot and goalkeeper line
+PASS: Other footballers moved outside penalty area
+PASS: Penalty only accepts shoot and records a shot
+PASS: Penalty physically launched toward goal
+PASS: Offside snapshot at pass does not stop play immediately
+PASS: Offside reception uses kick-time snapshot and indirect restart
+PASS: Direct throw-in into opposing goal does not score
+PASS: Restart taker cannot touch twice before another player
+PASS: Goal awards score and opponent kickoff
+PASS: Restart freezes scoring and avoids duplicate goal
+PASS: First half ends at 45:00 and freezes play
+PASS: Halftime overlay visible
+PASS: Second half switches ends, opponent kicks off, score persists
+PASS: Second half clock and attack direction
+PASS: Home goal counts correctly on reversed ends
+PASS: Full time at 90:00 computes result
+PASS: Full-time result and stats shown
+PASS: Rematch resets match-only state
+PASS: Physical ball travels through goal line and automatically scores
+PASS: Accelerated end-to-end match reaches half and full time through normal physics ticks
+PASS: Full match leaves management saves unchanged
+PASS: Home returns and removes full match scene
+Phase 7: PASS (0 failures)
+========== Phase 8 =========
+PASS: Goalkeeping stat affects bounded reaction time
+PASS: Even strongest keeper has bounded reach
+PASS: Keeper predicts incoming shot at own goal
+PASS: Keeper ignores ball travelling away from goal
+PASS: Keeper does not dive for shot far outside posts
+PASS: Moderate aligned shot within settled keeper reach is catchable
+PASS: Powerful reachable shot is parried instead of magnetically caught
+PASS: Well-placed corner shot beyond reach beats keeper
+PASS: High shot above reach beats keeper
+PASS: Very close fast shot can beat reaction delay
+PASS: Recovery cooldown prevents consecutive instant saves
+PASS: No catching ball metres ahead of keeper
+PASS: Keeper cannot use hands outside own penalty area
+PASS: Keeper can gather a nearby slow loose ball
+PASS: Identical mirrored shot yields same keeper outcome
+PASS: Parry deflects loose ball away from goal with lateral velocity
+PASS: Keeper stays near goal on midfield attack
+PASS: Keeper may collect a nearby slow loose ball but advance bounded
+PASS: Deterministic 15-scenario shot grid contains catches, parries and misses
+Keeper shot grid (not a real-world save-rate estimate): { "CATCH": 2, "PARRY": 7, "MISS": 6 }
+PASS: Attack offers Through, Shoot, Pass and Sprint & Skill
+PASS: Medium 90 logical-pixel circular hit regions fit and do not overlap
+PASS: Unused pitch space is not an action button
+PASS: Original model has independently articulated knees, elbows and ankles
+PASS: Mesh resources are shared across original footballers
+PASS: Pitch stripes share mipmapped grass texture
+PASS: Physics interpolation configured with fixed 60 Hz simulation
+PASS: Match graphics quality button switches Eco/Standard
+PASS: Independent fingers captured for movement and sprint
+PASS: Held sprint reaches bounded athletic speed without teleport steps
+PASS: Acceleration increases gradually rather than changing velocity abruptly
+PASS: Speed-driven gait keeps knee bend within anatomical limit
+PASS: Reversing joystick respects turn-rate limit
+PASS: Long sprint release keeps movement and does not trigger skill
+PASS: Releasing joystick brakes smoothly into idle
+PASS: Short Sprint & Skill tap captured
+PASS: Short tap executes body feint while retaining possession
+PASS: Skill cooldown prevents spam
+PASS: Canceled touch clears pointer without converting to skill
+PASS: Defence offers 2nd Def, Slide, Switch and Sprint & Tackle
+PASS: 2nd Defender button holds teammate pressure
+PASS: Releasing 2nd Defender ends pressure
+PASS: Sprint & Tackle press begins sprint and standing challenge
+PASS: Defensive button actually wins reachable ball
+PASS: Context change/release does not leave sprint stuck
+PASS: Touch PASS launches a real football
+PASS: Touch THROUGH launches a real football
+PASS: Touch SHOOT launches a real football
+PASS: Touch SWITCH selects another footballer
+PASS: Touch SLIDE executes a reachable slide challenge
+PASS: Held 2nd Defender sends a supporting teammate toward opponent
+PASS: Keeper catch transfers possession and holds physical ball at chest height
+PASS: A keeper holding the ball cannot be tackled out of their hands
+PASS: Keeper automatically distributes after bounded hold time
+PASS: Keeper parry leaves ball physical and updates last touch
+PASS: Moving reachable shot intercepted during normal physics ticks
+PASS: Fast placed shot physically beats even high-rated goalkeeper
+PASS: Full match set-piece actions also use medium circles
+PASS: Full-match penalty works with refined animation and physics
+Phase 8: PASS (0 failures)
+========== Phase 9 =========
+PASS: HOST | Private IPv4/hotspot and test loopback accepted
+PASS: HOST | Public/non-IP addresses rejected without contacting them
+PASS: HOST | Actual selected XI and profile produce bounded manifest
+PASS: HOST | Out-of-range rating rejected
+PASS: HOST | Duplicate player ID rejected
+PASS: HOST | Incompatible version rejected
+PASS: HOST | Invalid movement vectors rejected
+PASS: HOST | Main menu exposes local multiplayer
+PASS: HOST | Host/join lobby scene opens
+PASS: HOST | Real ENet UDP host starts
+PASS: HOST | Two-peer handshake completed
+PASS: HOST | Opponent's distinct saved club exchanged
+PASS: HOST | Opponent's chosen formation exchanged
+PASS: HOST | Only host can start the connected fixture
+PASS: HOST | Both stadiums loaded and ready barrier completed
+PASS: HOST | Same 22 players and both actual formations built
+PASS: HOST | Canonical home/away clubs identical on both peers
+PASS: HOST | Compact 462-byte player state codec preserves coordinates
+PASS: HOST | Host retains authoritative physical ball
+PASS: HOST | Host kickoff readiness after guest confirms unavailable controls
+PASS: HOST | Host kickoff through real match input
+PASS: HOST | Guest joystick packets move only its authoritative selected player
+PASS: HOST | Home and away control stay separate
+PASS: HOST | Guest confirms replicated movement
+PASS: HOST | Reliable guest Shoot action reaches host simulation
+PASS: HOST | Guest goal awarded by actual host-side ball physics
+PASS: HOST | Guest confirms authoritative goal and kickoff snapshot
+PASS: HOST | Guest can take its own kickoff via reliable RPC
+PASS: HOST | Authoritative clock reaches halftime
+PASS: HOST | Guest sees halftime and score
+PASS: HOST | Host advances second half and swaps ends
+PASS: HOST | Guest confirms second half and mirrored direction
+PASS: HOST | Host pause synchronized to guest
+PASS: HOST | Host resume synchronized
+PASS: HOST | Host finishes at 90:00
+PASS: HOST | Guest sees result and cannot rematch independently
+PASS: HOST | Host rematch reset broadcasts new score, period and kickoff
+PASS: HOST | Guest disconnect returns host to clean idle lobby
+PASS: HOST | Host frees network match scene on disconnect
+PASS: HOST | Network match never rewrites local management saves
+Phase 9 HOST: PASS (0 failures)
+PASS: GUEST | Main menu exposes local multiplayer
+PASS: GUEST | Host/join lobby scene opens
+PASS: GUEST | Independent host process listening
+PASS: GUEST | Real ENet client connection initiated
+PASS: GUEST | Two-peer handshake completed
+PASS: GUEST | Opponent's distinct saved club exchanged
+PASS: GUEST | Opponent's chosen formation exchanged
+PASS: GUEST | Guest cannot start fixture
+PASS: GUEST | Both stadiums loaded and ready barrier completed
+PASS: GUEST | Same 22 players and both actual formations built
+PASS: GUEST | Canonical home/away clubs identical on both peers
+PASS: GUEST | Compact 462-byte player state codec preserves coordinates
+PASS: GUEST | Real ENet snapshots arrive at guest
+PASS: GUEST | Guest uses render-only ball, no competing physics
+PASS: GUEST | Guest controls away team with mirrored screen-relative direction
+PASS: GUEST | Guest cannot take host kickoff
+PASS: GUEST | Guest receives visitor possession setup via snapshots
+PASS: GUEST | Guest active joystick accepts touch
+PASS: GUEST | Guest sees its input-driven movement replicated from host
+PASS: GUEST | Guest receives shooting opportunity and attack circles
+PASS: GUEST | Guest sees same physical goal score and restart
+PASS: GUEST | Guest restart action appears only for guest's own kickoff
+PASS: GUEST | Halftime clock and state match host
+PASS: GUEST | Guest score retained; host-only halftime button
+PASS: GUEST | Guest sees second-half restart
+PASS: GUEST | Guest direction reverses correctly in second half
+PASS: GUEST | Guest sees authoritative pause
+PASS: GUEST | Guest sees authoritative resume
+PASS: GUEST | Guest sees 90:00 result
+PASS: GUEST | Result score retained, guest rematch disabled
+PASS: GUEST | Guest observes host rematch reset
+PASS: GUEST | Guest disconnect cleans up network match and lobby
+PASS: GUEST | Network match never rewrites local management saves
+Phase 9 GUEST: PASS (0 failures)
+Phase 9 peer exit codes: host=0 guest=0
+========== Phase 10 =========
+PASS: Desktop defaults are Standard and 60 FPS target
+PASS: Physics ticks stay at 60
+PASS: Unsupported preferences rejected
+PASS: Graphics, performance and FPS preferences save
+PASS: Performance setting changes render cap, not football physics
+PASS: Preferences reload from device-local configuration
+PASS: Invalid config fields fall back safely
+PASS: Release menu retains all match modes
+PASS: Game settings accessible from the main menu
+PASS: Android Back returns from settings to home without ending app
+PASS: Android Back uses club's existing unsaved-change guard
+PASS: Saved Eco preference applied in new match
+PASS: Eco player mesh has fewer radial segments
+PASS: Eco mesh resource shared across player instances
+PASS: Eco preserves original physical player collider
+PASS: Eco preserves articulated animation joints
+PASS: Optional FPS monitor enabled during gameplay
+PASS: Standard restores detailed player mesh and saves preference
+PASS: Stadium reuses cached texture
+PASS: App background pauses offline practice and clears held touches
+PASS: No held action survives app background
+PASS: Android Back leaves offline match safely
+PASS: Full match uses saved quality and all 22 players
+PASS: New fixture reuses the cached pitch texture
+PASS: Background pauses full match without changing score
+PASS: Local host opens for background lifecycle check
+PASS: Background ends LAN session and releases ENet peer
+PASS: Android Back returns from idle lobby
+PASS: Preferences persisted for independent restart test
+Phase 10: PASS (0 failures)
+PASS: Independent process restores all graphics preferences
+PASS: Frame target restoration leaves 60 Hz football physics
+Phase 10: PASS (0 failures)
+All 10 phase suites passed.
+
+=== APK ASSET SMOKE OUTPUT ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS: PACKAGED | APK contains editable catalogue source data
+PASS: PACKAGED | Packaged autoload loads 40 fictional players
+PASS: PACKAGED | Compiled main menu loads with offline and LAN navigation
+PASS: PACKAGED | Packaged collection instantiates
+PASS: PACKAGED | Packaged 3D match constructs 22 players and physical football
+PASS: PACKAGED | Packaged kickoff exposes the circular pass control
+PASS: PACKAGED | Packaged ENet lobby instantiates
+Packaged app smoke test: PASS (0 failures)
+
+=== ARCHIVE SHA-256 ===
+939dacb0c6d71caab4ac47e027fbc1acf74266d3a6fc4c0adcd57fc0f73945cd  FC_Custom_Arena_Phase1.zip
+e9c3b86c5e5989a6749f91d77e4459288aec3545de32d505e585badaf41971b6  FC_Custom_Arena_Phase2.zip
+72109c18f392bcbea931d28f87457b435bc7e71f5547b32876a3140a0c0aa26e  FC_Custom_Arena_Phase3.zip
+0e4ed44354657be746f4e5e08a3442fcb86f67a9d29f70609cd0c9d3a9d4c579  FC_Custom_Arena_Phase4.zip
+ed3af31338e58e592f67ae56005808e35e5d09be5bd0513a7d2270af64edac4d  FC_Custom_Arena_Phase5.zip
+d22bdbb763754fd55fa65de35b4cf0457348ec247f8fb030d90971ed4163512e  FC_Custom_Arena_Phase6.zip
+8f6fe3854d435ead88c99e26a10af763879013e4d58f52b1655cb7bca5e3eb70  FC_Custom_Arena_Phase7.zip
+9a9a1fa41c86907b5c27da158018ae43933a8692bce9de8e866c4fc0d4883cd8  FC_Custom_Arena_Phase8.zip
+4224f0627492ca40fa16f9201d6f7eb34e80209bb5c8b50c45618628f963003b  FC_Custom_Arena_Phase9.zip
+7e391380d6d394f1bd6db3b8c972fd1fc5ebd4caa241fd2a298f43427d5933b9  FC_Custom_Arena_Phase10.zip
+Player catalogue SHA-256: 8b76857c267a67d165d627ceff9fe2c03333789c908b8253ca25eb7c64a20116

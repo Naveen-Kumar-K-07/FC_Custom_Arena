@@ -1,0 +1,26 @@
+# Godot local cache and export output
+.godot/
+.import/
+build/
+android/build/
+.gradle/
+*.apk
+*.aab
+*.idsig
+export_credentials.cfg
+
+# Signing keys and local configuration
+*.keystore
+*.jks
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+
+# Development clutter
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db
